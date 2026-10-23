@@ -21,13 +21,12 @@
       autoUpdate = false;
       brewfile = true;
     };
-    brews = [ "gemini-cli" ];
+    brews = [];
     casks = [
       "amethyst"
       "appcleaner"
       "calibre"
       "dropbox"
-      "firefox"
       {
         name = "librewolf";
         args = {
