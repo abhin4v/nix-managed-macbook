@@ -13,6 +13,8 @@ let
     experimental-features = [
       "nix-command"
       "flakes"
+      "auto-allocate-uids"
+      "cgroups"
     ];
     fallback = true;
     keep-outputs = true;
@@ -65,6 +67,8 @@ in
           nix.settings = nixSettings // {
             sandbox = false;
             trusted-users = [ "builder" ];
+            auto-allocate-uids = true;
+            use-cgroups = true;
           };
           nixpkgs.config.allowUnfree = true;
           environment.systemPackages = [ pkgs.htop ];
