@@ -34,17 +34,17 @@ let
   ];
   cmdLineUtilPackages = with pkgs; [
     glow
-    (opaComplete "patat" (leanHaskellBinary haskellPackages.patat))
+    #(opaComplete "patat" (leanHaskellBinary haskellPackages.patat))
   ];
   miscPackages = with pkgs; [
     binutils
     brotli
     cabal2nix
-    inputs.magix.packages.${system}.magix
+    # inputs.magix.packages.${system}.magix
     (opaComplete "cabal-plan" (leanHaskellBinary haskellPackages.cabal-plan))
-    (opaComplete "hdc" (
-      leanHaskellBinary (haskellPackages.callPackage ../packages/haskell-docs-cli.nix { })
-    ))
+    # (opaComplete "hdc" (
+    #   leanHaskellBinary (haskellPackages.callPackage ../packages/haskell-docs-cli.nix { })
+    # ))
     graphviz-nox
     jless
     mas
@@ -56,13 +56,13 @@ let
   ];
   fonts = with pkgs; [
     fira-mono
-    inconsolata
+    #inconsolata
     jetbrains-mono
-    roboto-mono
+    #roboto-mono
     source-code-pro
-    (pkgs.callPackage ../packages/dm-mono.nix { dm-mono-src = "${inputs.dm-mono-font}"; })
-    monaspace
-    nerd-fonts.iosevka
+    #(pkgs.callPackage ../packages/dm-mono.nix { dm-mono-src = "${inputs.dm-mono-font}"; })
+    #monaspace
+    #nerd-fonts.iosevka
     maple-mono.variable
   ];
 in
