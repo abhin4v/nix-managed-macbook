@@ -67,8 +67,8 @@ in
           nix.settings = nixSettings // {
             sandbox = false;
             trusted-users = [ "builder" ];
-            auto-allocate-uids = true;
-            use-cgroups = true;
+            auto-allocate-uids = pkgs.lib.mkForce false;
+            use-cgroups = false;
           };
           nixpkgs.config.allowUnfree = true;
           environment.systemPackages = [ pkgs.htop ];
